@@ -1127,6 +1127,12 @@ Image GetClipboardImage(void)
         RL_FREE(bmpData);
     }
 #elif defined(__linux__) && defined(_GLFW_X11)
+    if (glfwGetPlatform() != GLFW_PLATFORM_X11)
+    {
+        TRACELOG(LOG_WARNING, "Clipboard image not implemented on target platform");
+        return image;
+    }
+
     // REF: https://github.com/ColleagueRiley/Clipboard-Copy-Paste/blob/main/x11.
     static Atom clipboard = 0;
     static Atom targetType = 0;
